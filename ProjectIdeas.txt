@@ -1,0 +1,36 @@
+A. Modulation
+(i) Constellation Shaping: Can be probabilistic/ML driven shaping of constellations that automatically learns how to improve bit error rates under energy per symbol constraints and low SNR conditions. Performace analysis needs to be done along with simulation studies - comparing various schemes.
+
+(ii) Modulation Classification: Classify modulation of the received signal under very high noise and TO/FCO offsets (not orthogonality). Show performance of a matched filter and compare that with a say, "neural receiver". How can a neural network act as a demodulator? NVIDIA Neural Receiver
+
+Doubts: 
+1. How exactly do I go about the received signal. Real environment? Or do I just add noise and try to demodulate?
+Introduce the offset and AWGN along with ground truth. Dump to a file. Report bit error rate, symbol error rate versus SNR. See extreme noises.
+2. Are we expected to use NVIDIA neural receiver or can we use simple neural networks / models such as boosting trees?
+We can use our own models or use some of SIONNA's.
+Should track execution time because it should be fast.
+What other parameters should be tracked.
+3. For 3 people: Can use hardware possibly but might not be possible.
+Can check what algorithms are present. Timing and freq offsets. Dump at different types of SNRs.
+ML algorithms are better for Power correction. Classical methods have been developed for a long time so can use those for frequency and timing offset correction. To research a bit on  these methods to find out what they are.
+Try to find out where classical techniques fail and figure out what could work out. He mentioned something called CFO.
+3b. low pass filter(envelope detector), product detector <= AM
+Slope detector <= Freq mod
+PLL demodulation, Differentiator Method <= Phase Modulation
+4. Modulation classification is figuring out which scheme it is. And also symbol classification.
+5. Ask about hardware hackerearth/ and told about some IQ data without ground truth. Not sure how we can use that.
+He says mostly to just possibly look at the data structure and figure out how much noise to insert into the signals.
+6. Split? Different machine learning models. Different modulation schemes. Different classical method research.
+7. It is interesting.
+
+B. Propagation Modelling
+(i) Sim-2-Real Gap: Collect RSS (signal strength) measurements across a layout - indoors and outdoors - using standard wireless propagation loss models. Next, simulate the same settings in NVIDIA Sionna. Note that shape of attenuators and material properties influence the pathloss heavily leading to a simulation-to-real gap. This gap increases as the layout becomes more intricate and contains metalllic clutter. Can we model this gap as a function of the layout?
+(ii)
+C. Positioning Technology
+(i) TBA:
+
+Class Ideas:
+- CIR(channel impulse response): Classify when person walks in front of receiver. Or distance. Or number of people in room.
+- CIR ( figure out the direct path ) <cancel>
+- If you know the anchor's ranges are bad. Can do something like online anchor selection.
+- Nvidia SIONNA, do some simulation with it with multiple anchors and give insights about the anchor location, receiver movement etc, based on RSS that is captured. Do localization based on the RSS or do some classification based on it.
